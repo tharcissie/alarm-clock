@@ -22,6 +22,9 @@ public class Main {
             }
         }
 
+        AlarmClock alarmClock = new AlarmClock(localTime);
+        Thread alarmThread = new Thread(alarmClock);
+        alarmThread.start();
 
         scanner.close();
     }
