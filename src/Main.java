@@ -9,6 +9,8 @@ public class Main {
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
         LocalTime localTime = null;
+        String filePath = "Two Things - Anno Domini Beats.wav";
+
         while (localTime == null) {
             try {
                 System.out.print("Enter alarm time (HH:MM:SS): ");
@@ -22,10 +24,10 @@ public class Main {
             }
         }
 
-        AlarmClock alarmClock = new AlarmClock(localTime);
+        AlarmClock alarmClock = new AlarmClock(localTime, filePath, scanner);
         Thread alarmThread = new Thread(alarmClock);
         alarmThread.start();
 
-        scanner.close();
+
     }
 }

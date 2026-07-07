@@ -1,11 +1,20 @@
+import javax.sound.sampled.*;
+import java.awt.*;
+import java.io.File;
+import java.io.IOException;
 import java.time.LocalTime;
+import java.util.Scanner;
 
 public class AlarmClock implements Runnable {
 
     private final LocalTime alarmTime;
+    private final String filePath;
+    private final Scanner scanner;
 
-    AlarmClock(LocalTime alarmTime) {
+    AlarmClock(LocalTime alarmTime, String filePath, Scanner scanner) {
         this.alarmTime = alarmTime;
+        this.filePath = filePath;
+        this.scanner = scanner;
     }
 
     @Override
@@ -20,5 +29,26 @@ public class AlarmClock implements Runnable {
                 throw new RuntimeException(e);
             }
         }
+        //Toolkit.getDefaultToolkit().beep();
+        playSound(filePath);
+    }
+
+    private void playSound(String filePath) {
+        File audioFile = new File(filePath);
+
+        try (AudioInputStream audio = AudioSystem.getAudioInputStream(audioFile)) {
+
+            Clip clip = AudioSystem.getClip();
+            clip.open(audio);
+            clip.start();
+            System.out.print("Place Enter to Stop the Alarm: ");
+            scanner.nextLine();
+            clip.stop();
+            scanner.close();
+
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }
